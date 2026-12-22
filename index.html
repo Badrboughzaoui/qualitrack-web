@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>QualiTrack — Suivi Qualité</title>
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body>
+  <section id="authGate" class="auth-gate" aria-label="Connexion">
+    <div class="card auth-card">
+      <h1>QualiTrack</h1>
+      <p class="muted">Connectez-vous pour accéder au suivi qualité</p>
+      <form id="authForm">
+        <label for="emailInput">Email (Gmail)</label>
+        <input id="emailInput" type="email" placeholder="ex: nom@gmail.com" required />
+        <label for="passInput">Code d'accès</label>
+        <input id="passInput" type="password" autocomplete="current-password" required />
+        <button type="submit">Entrer</button>
+        <p id="authError" class="error" role="alert"></p>
+      </form>
+    </div>
+  </section>
+
+  <div id="appShell" class="app-shell hidden">
+    <header class="topbar">
+      <div class="brand">QualiTrack <span id="userBadge" class="badge"></span></div>
+      <nav class="nav" id="navTabs">
+        <button type="button" data-view="dashboard" class="active">Dashboard</button>
+        <button type="button" data-view="nc">NC</button>
+        <button type="button" data-view="actions">Actions</button>
+        <button type="button" data-view="amdec">AMDEC</button>
+      </nav>
+      <div class="actions">
+        <button type="button" id="btnRefresh">Actualiser</button>
+        <button type="button" id="btnLogout">Déconnexion</button>
+      </div>
+    </header>
+
+    <main id="viewContainer" class="container"></main>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
